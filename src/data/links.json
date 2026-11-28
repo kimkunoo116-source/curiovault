@@ -1,0 +1,26 @@
+{
+  "anti": {
+    "title": "The Antikythera Mechanism",
+    "target": "https://curiovault.site/blog/antikythera-mechanism/"
+  },
+  "amber": {
+    "title": "The Lost Amber Room",
+    "target": "https://curiovault.site/blog/the-lost-amber-room/"
+  },
+  "voynich": {
+    "title": "The Voynich Manuscript",
+    "target": "https://curiovault.site/blog/voynich-manuscript/"
+  },
+  "carrington": {
+    "title": "The Carrington Event of 1859",
+    "target": "https://curiovault.site/blog/carrington-event-1859/"
+  },
+  "mariana": {
+    "title": "Mariana Trench Abyss",
+    "target": "https://curiovault.site/blog/mariana-trench-abyss/"
+  },
+  "stones": {
+    "title": "Sailing Stones of Death Valley",
+    "target": "https://curiovault.site/blog/sailing-stones-death-valley/"
+  }
+}
