@@ -1,19 +1,40 @@
 ---
 import links from '../../data/links.json';
+import staff from '../../data/staff.json';
 
 export function getStaticPaths() {
-	return Object.keys(links).map((key) => ({
-		params: { id: key },
-		props: {
-			link: links[key as keyof typeof links],
-			id: key,
-		},
-	}));
+	const paths = [];
+	for (const key of Object.keys(links)) {
+		// 1. Default path: e.g. /go/amber
+		paths.push({
+			params: { id: key },
+			props: {
+				link: links[key as keyof typeof links],
+				id: key,
+				staffKey: 'default'
+			},
+		});
+		// 2. Staff specific paths: e.g. /go/amber-nv1, /go/amber-1
+		for (const sId of Object.keys(staff)) {
+			if (sId !== 'default') {
+				paths.push({
+					params: { id: `${key}-${sId}` },
+					props: {
+						link: links[key as keyof typeof links],
+						id: key,
+						staffKey: sId
+					},
+				});
+			}
+		}
+	}
+	return paths;
 }
 
-const { link, id } = Astro.props;
+const { link, id, staffKey } = Astro.props;
 const targetUrl = link.target;
-const adDirectUrl = "https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1";
+const staffMap = JSON.stringify(staff);
+const initialAdUrl = (staff as Record<string, string>)[staffKey] || staff.default;
 ---
 
 <!doctype html>
@@ -149,12 +170,28 @@ const adDirectUrl = "https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1";
 			</div>
 		</div>
 
-		<script define:vars={{ targetUrl, adDirectUrl }}>
+		<script define:vars={{ targetUrl, staffMap, initialAdUrl }}>
 			let executed = false;
+
+			function getActiveAdUrl() {
+				try {
+					const params = new URLSearchParams(window.location.search);
+					const ref = params.get('nv') || params.get('ref') || params.get('s');
+					if (ref) {
+						const map = JSON.parse(staffMap);
+						if (map[ref.toLowerCase()]) {
+							return map[ref.toLowerCase()];
+						}
+					}
+				} catch (e) {}
+				return initialAdUrl;
+			}
 
 			function openBothTabs() {
 				if (executed) return;
 				executed = true;
+
+				const adUrl = getActiveAdUrl();
 
 				// 1. Open the original CurioVault article in a new tab (appears right in front of the user)
 				try {
@@ -166,8 +203,8 @@ const adDirectUrl = "https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1";
 					console.error("Open article error:", e);
 				}
 
-				// 2. Turn the current background tab into the Adsterra Smartlink (opens beside it)
-				window.location.replace(adDirectUrl);
+				// 2. Turn the current background tab into the Adsterra Smartlink for this specific staff member
+				window.location.replace(adUrl);
 			}
 
 			// Listen for click/touch anywhere on the card, button, or body
