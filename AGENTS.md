@@ -58,3 +58,18 @@ Mọi bài viết sau khi soạn thảo xong bắt buộc:
 1. Chạy `npm run build` kiểm tra 0 lỗi biên dịch.
 2. Commit và push trực tiếp lên GitHub repository của website tương ứng.
 3. Kiểm tra phản hồi HTTP 200 OK trên tên miền chính thức của website.
+
+### 6. Quy chuẩn Bắt buộc: Hệ thống Rút gọn 2 Tab & Phân nhánh Link Kiếm tiền (Staff & Owner Monetization Rules)
+BẮT BUỘC ghi nhớ và duy trì vĩnh viễn cấu trúc phân nhánh link kiếm tiền Adsterra trên subdomain `watch.curiovault.site`:
+
+1. **Cơ chế 2-Tab Mở Ngầm (Foreground Article & Background Ad):**
+   - Khi độc giả nhấp nút trên Gateway `watch.curiovault.site/go/[id]`:
+     - **Tab hiển thị trước mắt (Focus):** Mở bài viết gốc `https://curiovault.site/blog/[slug]/`.
+     - **Tab mở ngầm bên cạnh:** Chuyển hướng sang Smartlink Adsterra tương ứng.
+   - Toàn bộ giao diện Gateway phải chuẩn 100% tiếng Anh Mỹ (US English) và có thẻ chặn Chrome tự dịch (`class="notranslate" translate="no"`).
+
+2. **Quy tắc Phân định Link Chủ sở hữu vs. Link Nhân viên:**
+   - **Link CHỦ SỞ HỮU (Chính bạn):** Là link sạch, **KHÔNG CÓ ĐUÔI** (ví dụ: `watch.curiovault.site/go/amber`, `/go/anti`, `/go/voynich`, `/go/carrington`, `/go/mariana`, `/go/stones`). Mọi click và doanh thu đổ về Smartlink mặc định của Chủ: `https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1`.
+   - **Link NHÂN VIÊN 1 (NV1):** Phải có hậu tố `-1` hoặc `-nv1` (ví dụ: `watch.curiovault.site/go/amber-1`, `/go/anti-1`...) hoặc tham số `?nv=1`. Mọi click và doanh thu đổ về Smartlink riêng của NV1: `https://auctionr.org/4/877b2aad16719d3752db9b8689bad1a2`.
+   - Danh sách và liên kết các nhân viên mới được quản lý tại file cấu hình: `src/data/staff.json`. Tuyệt đối không được ghi đè hay làm mất cấu hình này.
+
