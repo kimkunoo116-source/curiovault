@@ -3,23 +3,22 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 const today = new Date();
 ---
 
-<footer class="bg-[#070a12] text-slate-400 border-t border-slate-800/80 mt-20">
+<footer class="bg-[#05070c] text-slate-400 border-t border-slate-800/80 mt-20">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-			<!-- Col 1: Redesigned Logo & Mission -->
+			<!-- Col 1: Brand & Mission -->
 			<div class="space-y-4">
 				<div class="flex items-center gap-2.5">
-					<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 p-0.5">
+					<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 via-amber-500 to-purple-600 p-0.5">
 						<div class="w-full h-full bg-[#070a12] rounded-[6px] flex items-center justify-center">
-							<svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
-								<circle cx="12" cy="11" r="2.5" fill="currentColor"></circle>
+							<svg class="w-4 h-4 text-amber-400 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+								<path d="M5 3.868v16.264c0 .859.902 1.42 1.673.995l14.457-8.132a1.143 1.143 0 000-1.99L6.673 2.873C5.902 2.448 5 3.01 5 3.868z"></path>
 							</svg>
 						</div>
 					</div>
 					<div class="flex items-center">
 						<span class="text-lg font-black text-white tracking-tight font-sans">
-							CURIO<span class="text-amber-400">VAULT</span>
+							CURIO<span class="text-rose-500">VAULT</span>
 						</span>
 					</div>
 				</div>
@@ -27,43 +26,43 @@ const today = new Date();
 					{SITE_DESCRIPTION}
 				</p>
 				<p class="text-[11px] text-slate-500 font-mono">
-					Uncovering human wonders, bizarre history, and scientific anomalies.
+					Your front-row seat to Hollywood's most candid confessions, wild spicy challenges, and hilarious late-night showdowns.
 				</p>
 			</div>
 
-			<!-- Col 2: Categories -->
+			<!-- Col 2: Entertainment Shows & Categories -->
 			<div>
-				<h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-amber-500 pl-2">
-					Explore Topics
+				<h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-rose-500 pl-2">
+					Viral Shows & Formats
 				</h3>
 				<ul class="space-y-2 text-xs">
 					<li>
-						<a href="/blog" class="text-slate-400 hover:text-amber-400 transition flex items-center gap-1.5">
-							<span>&bull;</span> Untold Stories & Lives
+						<a href="/#hot-ones" class="text-slate-400 hover:text-rose-400 transition flex items-center gap-1.5">
+							<span>🌶️</span> Hot Ones (Wings of Death)
 						</a>
 					</li>
 					<li>
-						<a href="/blog" class="text-slate-400 hover:text-amber-400 transition flex items-center gap-1.5">
-							<span>&bull;</span> Bizarre History & Facts
+						<a href="/#graham-norton" class="text-slate-400 hover:text-amber-400 transition flex items-center gap-1.5">
+							<span>🛋️</span> The Graham Norton Show
 						</a>
 					</li>
 					<li>
-						<a href="/blog" class="text-slate-400 hover:text-amber-400 transition flex items-center gap-1.5">
-							<span>&bull;</span> Earth & Cosmic Wonders
+						<a href="/#tonight-show" class="text-slate-400 hover:text-purple-400 transition flex items-center gap-1.5">
+							<span>🎙️</span> Tonight Show Starring Jimmy Fallon
 						</a>
 					</li>
 					<li>
-						<a href="/blog" class="text-slate-400 hover:text-amber-400 transition flex items-center gap-1.5">
-							<span>&bull;</span> Science & Lost Expeditions
+						<a href="/blog" class="text-slate-400 hover:text-sky-400 transition flex items-center gap-1.5">
+							<span>🎬</span> Uncut Hollywood Confessions
 						</a>
 					</li>
 				</ul>
 			</div>
 
-			<!-- Col 3: AdSense Compliance & Legal -->
+			<!-- Col 3: Editorial & Policies -->
 			<div>
-				<h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-sky-500 pl-2">
-					Policies & Information
+				<h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-amber-500 pl-2">
+					Editorial & Transparency
 				</h3>
 				<ul class="space-y-2 text-xs">
 					<li>
@@ -72,57 +71,47 @@ const today = new Date();
 						</a>
 					</li>
 					<li>
+						<a href="/privacy-policy" class="text-slate-400 hover:text-rose-400 transition flex items-center gap-1.5">
+							<span>&bull;</span> Privacy Policy
+						</a>
+					</li>
+					<li>
+						<a href="/terms-of-service" class="text-slate-400 hover:text-white transition flex items-center gap-1.5">
+							<span>&bull;</span> Terms of Service
+						</a>
+					</li>
+					<li>
 						<a href="/contact" class="text-slate-400 hover:text-white transition flex items-center gap-1.5">
-							<span>&bull;</span> Contact & Suggest a Story
-						</a>
-					</li>
-					<li>
-						<a href="/privacy-policy" class="text-slate-300 hover:text-amber-400 transition flex items-center gap-1.5 font-medium">
-							<span>&bull;</span> Privacy Policy (GDPR / CCPA)
-						</a>
-					</li>
-					<li>
-						<a href="/terms" class="text-slate-300 hover:text-amber-400 transition flex items-center gap-1.5 font-medium">
-							<span>&bull;</span> Terms of Service & Fair Use
+							<span>&bull;</span> Contact Editors & Tips
 						</a>
 					</li>
 				</ul>
 			</div>
 
-			<!-- Col 4: Story Suggestion / Community Box -->
+			<!-- Col 4: Fair Use & Disclaimer -->
 			<div>
-				<h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-emerald-500 pl-2">
-					Curator Desk
+				<h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-purple-500 pl-2">
+					Media Attribution
 				</h3>
-				<p class="text-xs text-slate-400 mb-3 leading-relaxed">
-					CurioVault publishes in-depth visual articles paired with verified public video documentaries and archival research.
+				<p class="text-xs text-slate-400 leading-relaxed mb-3">
+					All video clips and imagery remain the copyright of their respective networks (First We Feast, BBC, NBC). CurioVault provides journalistic commentary, educational review, and cultural analysis under Fair Use guidelines.
 				</p>
-				<a
-					href="/contact"
-					class="inline-flex items-center justify-center w-full px-4 py-2 text-xs font-bold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition"
-				>
-					Suggest a Story Idea &rarr;
-				</a>
+				<div class="p-2.5 rounded-lg bg-[#0d121f] border border-slate-800 text-[11px] text-slate-400">
+					Updated Daily &bull; 100% Verified YouTube Sources
+				</div>
 			</div>
 		</div>
 
-		<!-- Copyright -->
-		<div class="pt-8 border-t border-slate-900 text-xs text-slate-400 flex flex-col md:flex-row justify-between items-center gap-4">
-			<p>
-				&copy; {today.getFullYear()} {SITE_TITLE}. All rights reserved. Companion video features are embedded for educational commentary under 17 U.S. Code § 107.
-			</p>
-			<div class="flex flex-wrap items-center gap-4 text-xs">
-				<a href="/privacy-policy" class="hover:text-slate-200 transition">Privacy Policy</a>
+		<!-- Bottom Copyright & Compliance -->
+		<div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+			<p>&copy; {today.getFullYear()} CurioVault. All rights reserved. Pop-culture & viral talk show magazine.</p>
+			<div class="flex items-center gap-4 text-xs">
+				<a href="/privacy-policy" class="hover:text-slate-400 transition">Privacy</a>
 				<span>&bull;</span>
-				<a href="/terms" class="hover:text-slate-200 transition">Terms of Service</a>
+				<a href="/terms-of-service" class="hover:text-slate-400 transition">Terms</a>
 				<span>&bull;</span>
-				<a href="/sitemap-index.xml" class="hover:text-slate-200 transition">Sitemap</a>
-				<span>&bull;</span>
-				<a href="/robots.txt" class="hover:text-slate-200 transition">Robots.txt</a>
+				<a href="/contact" class="hover:text-slate-400 transition">Contact</a>
 			</div>
 		</div>
 	</div>
 </footer>
-
-<!-- Adsterra Social Bar (Nấc 2) -->
-<script data-cfasync="false" src="https://bauval.org/14/077b2b063bf9ba066879452b1396308a"></script>

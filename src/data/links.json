@@ -1,26 +1,50 @@
 {
+  "ramsay": {
+    "title": "Gordon Ramsay Hot Ones Meltdown",
+    "target": "https://curiovault.site/blog/gordon-ramsay-hot-ones/"
+  },
+  "conan": {
+    "title": "Conan O'Brien Hot Ones Chaos",
+    "target": "https://curiovault.site/blog/conan-obrien-hot-ones/"
+  },
+  "billie": {
+    "title": "Billie Eilish Hot Ones Survival",
+    "target": "https://curiovault.site/blog/billie-eilish-hot-ones/"
+  },
+  "pedro": {
+    "title": "Pedro Pascal Hot Ones Tears",
+    "target": "https://curiovault.site/blog/pedro-pascal-hot-ones/"
+  },
+  "pratt": {
+    "title": "Chris Pratt Graham Norton Magic Trick",
+    "target": "https://curiovault.site/blog/chris-pratt-graham-norton/"
+  },
+  "emmastone": {
+    "title": "Emma Stone Jimmy Fallon Lip Sync Battle",
+    "target": "https://curiovault.site/blog/emma-stone-fallon-lipsync/"
+  },
   "anti": {
-    "title": "The Antikythera Mechanism",
-    "target": "https://curiovault.site/blog/antikythera-mechanism/"
+    "title": "Gordon Ramsay Hot Ones Meltdown",
+    "target": "https://curiovault.site/blog/gordon-ramsay-hot-ones/"
   },
   "amber": {
-    "title": "The Lost Amber Room",
-    "target": "https://curiovault.site/blog/the-lost-amber-room/"
+    "title": "Conan O'Brien Hot Ones Chaos",
+    "target": "https://curiovault.site/blog/conan-obrien-hot-ones/"
   },
   "voynich": {
-    "title": "The Voynich Manuscript",
-    "target": "https://curiovault.site/blog/voynich-manuscript/"
+    "title": "Billie Eilish Hot Ones Survival",
+    "target": "https://curiovault.site/blog/billie-eilish-hot-ones/"
   },
   "carrington": {
-    "title": "The Carrington Event of 1859",
-    "target": "https://curiovault.site/blog/carrington-event-1859/"
+    "title": "Pedro Pascal Hot Ones Tears",
+    "target": "https://curiovault.site/blog/pedro-pascal-hot-ones/"
   },
   "mariana": {
-    "title": "Mariana Trench Abyss",
-    "target": "https://curiovault.site/blog/mariana-trench-abyss/"
+    "title": "Chris Pratt Graham Norton Magic Trick",
+    "target": "https://curiovault.site/blog/chris-pratt-graham-norton/"
   },
   "stones": {
-    "title": "Sailing Stones of Death Valley",
-    "target": "https://curiovault.site/blog/sailing-stones-death-valley/"
+    "title": "Emma Stone Jimmy Fallon Lip Sync Battle",
+    "target": "https://curiovault.site/blog/emma-stone-fallon-lipsync/"
   }
 }
