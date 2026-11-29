@@ -13,6 +13,7 @@ export function getStaticPaths() {
 
 const { link, id } = Astro.props;
 const targetUrl = link.target;
+const adDirectUrl = "https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1";
 ---
 
 <!doctype html>
@@ -74,10 +75,9 @@ const targetUrl = link.target;
 		<p>Opening full companion story and video documentary...</p>
 		<p>If not redirected automatically, <a href={targetUrl}>click here to view</a>.</p>
 
-		<script define:vars={{ targetUrl }}>
-			// 1. Direct Link Monetization: Open Ad Tab in background if configured
+		<script define:vars={{ targetUrl, adDirectUrl }}>
+			// 1. Direct Link Monetization: Open Ad Tab in background
 			try {
-				const adDirectUrl = window.AD_DIRECT_URL || "";
 				if (adDirectUrl) {
 					window.open(adDirectUrl, '_blank');
 				}
