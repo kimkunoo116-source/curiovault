@@ -52,28 +52,13 @@ Suddenly, realistic thunderclaps rattled the speakers. Flash-pot pyrotechnics er
 
 ---
 
-## 3. The Uncut Video Experience (1080p HD)
+## 3. The Secret Weapon: West End Ballet Conditioning
 
-Watch the full, unedited performance that stunned Hollywood and the internet:
+Long before donning the red-and-blue suit of Peter Parker in the Marvel Cinematic Universe, Tom Holland was already an elite stage performer. Between 2008 and 2010, Holland underwent years of punishing acrobatic, tap, and ballet training to star in London's West End production of *Billy Elliot the Musical*.
 
-<div class="my-8 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-black">
-  <div class="relative w-full" style="padding-bottom: 56.25%;">
-    <iframe
-      class="absolute top-0 left-0 w-full h-full"
-      src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0&modestbranding=1`}
-      title="Tom Holland Umbrella Lip Sync Battle Official"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-  </div>
-  <div class="p-4 bg-[#0b0f19] flex items-center justify-between border-t border-slate-800">
-    <div class="flex items-center space-x-3">
-      <span class="px-2.5 py-1 bg-red-600/20 text-red-400 border border-red-500/30 rounded text-xs font-mono font-bold uppercase">1080p HD</span>
-      <span class="text-xs text-slate-400">Paramount Network Official Archive &bull; 180,000,000+ Views</span>
-    </div>
-    <span class="text-xs text-amber-400 font-semibold font-mono">Original Audio Master</span>
-  </div>
-</div>
+It was this rigorous theatrical discipline that allowed Holland to execute high-speed spins, flawless musical synchronization, and dangerous backflips on a slick, rain-soaked soundstage without missing a single beat.
+
+When the pyrotechnics roared and the thunder rattled the studio, Holland knew he only had two minutes to completely redefine how audiences saw him.
 
 ---
 

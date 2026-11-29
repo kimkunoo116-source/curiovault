@@ -50,28 +50,13 @@ Before reading a single name from the roll call, Mr. Garvey establishes his iron
 
 ---
 
-## 3. The Uncut Video Experience (1080p HD)
+## 3. The Classroom Showdown: Setting Up the Inevitable Explosion
 
-Witness the legendary three-minute performance in its original broadcast format:
+Before reading the roll call, Mr. Garvey lays down his psychological ground rules. Having endured twenty years in the trenches of inner-city high schools, he treats every standard teenage mannerism as a concealed threat.
 
-<div class="my-8 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-black">
-  <div class="relative w-full" style="padding-bottom: 56.25%;">
-    <iframe
-      class="absolute top-0 left-0 w-full h-full"
-      src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0&modestbranding=1`}
-      title="Key & Peele Substitute Teacher Official Sketch"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-  </div>
-  <div class="p-4 bg-[#0b0f19] flex items-center justify-between border-t border-slate-800">
-    <div class="flex items-center space-x-3">
-      <span class="px-2.5 py-1 bg-red-600/20 text-red-400 border border-red-500/30 rounded text-xs font-mono font-bold uppercase">HD 1080p</span>
-      <span class="text-xs text-slate-400">Official Comedy Central Archive &bull; 233,000,000+ Views</span>
-    </div>
-    <span class="text-xs text-amber-400 font-semibold font-mono">Uncut Broadcast Audio</span>
-  </div>
-</div>
+The genius of Key's performance is the complete absence of comedic winking at the camera. Garvey genuinely believes that polite, honor-roll teenagers like Jacqueline and Blake are dangerous street hustlers testing his survival instincts.
+
+Every tilt of his head, narrowed glare, and aggressive stomp across the linoleum floor builds unbearable tension in the quiet classroom, setting the stage for an explosive confrontation.
 
 ---
 
