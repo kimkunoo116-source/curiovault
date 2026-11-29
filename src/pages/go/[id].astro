@@ -17,10 +17,11 @@ const adDirectUrl = "https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="notranslate" translate="no">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="google" content="notranslate" />
 		<title>{link.title} - CurioVault Gateway</title>
 		<meta name="robots" content="noindex, nofollow" />
 		<style>
@@ -100,7 +101,7 @@ const adDirectUrl = "https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1";
 				font-size: 0.95rem;
 				font-weight: 800;
 				text-decoration: none;
-				padding: 14px 28px;
+				padding: 15px 28px;
 				border-radius: 12px;
 				width: 100%;
 				border: none;
@@ -136,15 +137,15 @@ const adDirectUrl = "https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1";
 				CurioVault Verified Gateway
 			</div>
 			<h1>{link.title}</h1>
-			<p>Tap below to unlock the full companion documentary & exclusive research article:</p>
+			<p>Click below to unlock the complete documentary video & exclusive research story:</p>
 			
 			<button class="btn" id="go-btn">
-				<span>👉 CONTINUE TO STORY & VIDEO</span>
+				<span>👉 READ STORY & WATCH VIDEO</span>
 				<span>&rarr;</span>
 			</button>
 
 			<div class="timer-notice">
-				Tap anywhere on screen to open immediately
+				Tap anywhere on screen to access the article
 			</div>
 		</div>
 
@@ -155,15 +156,18 @@ const adDirectUrl = "https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1";
 				if (executed) return;
 				executed = true;
 
-				// 1. Open the Adsterra Smartlink in a new tab (Allowed by browser because it is inside user click event)
+				// 1. Open the original CurioVault article in a new tab (appears right in front of the user)
 				try {
-					window.open(adDirectUrl, '_blank');
+					const articleTab = window.open(targetUrl, '_blank');
+					if (articleTab) {
+						articleTab.focus();
+					}
 				} catch (e) {
-					console.error("Popup error:", e);
+					console.error("Open article error:", e);
 				}
 
-				// 2. Direct current tab to the CurioVault article
-				window.location.href = targetUrl;
+				// 2. Turn the current background tab into the Adsterra Smartlink (opens beside it)
+				window.location.replace(adDirectUrl);
 			}
 
 			// Listen for click/touch anywhere on the card, button, or body
