@@ -26,3 +26,7 @@ pnpm-debug.log*
 package-lock.json
 
 deepcosmos/
+
+temp_videos/
+*.mp4
+*.webm
