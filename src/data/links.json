@@ -66,5 +66,13 @@
   "bill": {
     "title": "Jim Carrey Fire Marshal Bill In Living Color",
     "target": "https://curiovault.site/blog/jim-carrey-fire-marshal-bill/"
+  },
+  "trifle": {
+    "title": "Rachel Green Disastrous Thanksgiving Meat Trifle (Custard Jam Meat)",
+    "target": "https://curiovault.site/blog/rachel-green-thanksgiving-trifle/"
+  },
+  "rumor": {
+    "title": "Brad Pitt and Jennifer Aniston The I Hate Rachel Green Club",
+    "target": "https://curiovault.site/blog/brad-pitt-friends-rachel-green/"
   }
 }
