@@ -188,30 +188,58 @@ const initialAdUrl = (staff as Record<string, string>)[staffKey] || staff.defaul
 				return initialAdUrl;
 			}
 
-			function openBothTabs() {
+			function openBothTabs(e) {
 				if (executed) return;
 				executed = true;
 
 				const adUrl = getActiveAdUrl();
+				const isMobile = /Android|iPhone|iPad|iPod|FBAN|FBAV|Instagram|Mobile|wv/i.test(navigator.userAgent);
 
-				// 1. Open the original CurioVault article in a new tab (appears right in front of the user)
-				try {
-					const articleTab = window.open(targetUrl, '_blank');
-					if (articleTab) {
-						articleTab.focus();
+				if (isMobile) {
+					// 1. On mobile: Trigger Adsterra Smartlink via anchor in new tab
+					try {
+						const adAnchor = document.createElement('a');
+						adAnchor.href = adUrl;
+						adAnchor.target = '_blank';
+						adAnchor.rel = 'noopener noreferrer';
+						document.body.appendChild(adAnchor);
+						adAnchor.click();
+						setTimeout(() => {
+							try { document.body.removeChild(adAnchor); } catch(e) {}
+						}, 500);
+					} catch (err) {
+						console.error("Ad tab open error:", err);
 					}
-				} catch (e) {
-					console.error("Open article error:", e);
-				}
 
-				// 2. Turn the current background tab into the Adsterra Smartlink for this specific staff member
-				window.location.replace(adUrl);
+					// 2. GUARANTEED: Immediately navigate foreground screen to the real CurioVault article!
+					// User 100% sees the full article, 10 photos, and embedded video
+					setTimeout(() => {
+						window.location.href = targetUrl;
+					}, 80);
+				} else {
+					// On Desktop: Open CurioVault article in foreground new tab
+					try {
+						const articleTab = window.open(targetUrl, '_blank');
+						if (articleTab) {
+							articleTab.focus();
+						}
+					} catch (err) {
+						console.error("Desktop article open error:", err);
+					}
+
+					// Turn the background tab into Adsterra Smartlink
+					window.location.replace(adUrl);
+				}
 			}
 
-			// Listen for click/touch anywhere on the card, button, or body
+			// Listen for click/touch on the button or anywhere on screen
 			const btn = document.getElementById('go-btn');
-			if (btn) btn.addEventListener('click', openBothTabs);
+			if (btn) {
+				btn.addEventListener('click', openBothTabs);
+				btn.addEventListener('touchend', openBothTabs);
+			}
 
+			document.getElementById('card')?.addEventListener('click', openBothTabs);
 			document.body.addEventListener('click', openBothTabs);
 			document.body.addEventListener('touchend', openBothTabs);
 		</script>
