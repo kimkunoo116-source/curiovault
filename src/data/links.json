@@ -74,5 +74,13 @@
   "rumor": {
     "title": "Brad Pitt and Jennifer Aniston The I Hate Rachel Green Club",
     "target": "https://curiovault.site/blog/brad-pitt-friends-rachel-green/"
+  },
+  "quiz": {
+    "title": "Friends Ultimate Apartment Trivia Quiz (Miss Chanandler Bong & Transponster)",
+    "target": "https://curiovault.site/blog/friends-apartment-quiz-trivia/"
+  },
+  "break": {
+    "title": "Friends We Were On A Break (Ross and Rachel Season 3 Breakup)",
+    "target": "https://curiovault.site/blog/friends-ross-rachel-on-a-break/"
   }
 }
