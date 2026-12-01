@@ -240,15 +240,39 @@ if (youtubeId && youtubeId.includes('v=')) {
 				</div>
 
 				<!-- ============================================================== -->
-				<!-- ADSTERRA NATIVE BANNER: Vị trí Giữa bài viết (Clean Non-Adult)  -->
+				<!-- ADSTERRA NATIVE BANNER: Tự động chèn vào GIỮA bài (sau ảnh #2)  -->
 				<!-- ============================================================== -->
-				<div class="adsense-slot adsense-middle px-4 sm:px-10 py-4 my-6 bg-[#05070c] border-y border-slate-800/80 text-center">
+				<div id="adsterra-native-mid" class="adsense-slot adsense-middle px-4 sm:px-6 py-4 my-8 bg-[#05070c] border border-slate-800/80 rounded-xl text-center">
 					<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-2 font-semibold">Trending Across The Web</div>
 					<div class="flex items-center justify-center overflow-hidden">
-						<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/fb1dfc98094a0a7ab3cf0b3d1e6c2b60"></script>
 						<div id="container-fb1dfc98094a0a7ab3cf0b3d1e6c2b60"></div>
 					</div>
 				</div>
+				<script is:inline>
+					(function () {
+						var slot = document.getElementById('adsterra-native-mid');
+						var body = document.querySelector('.prose-story');
+						if (slot && body) {
+							var figures = body.querySelectorAll('figure');
+							if (figures.length >= 2) {
+								figures[1].insertAdjacentElement('afterend', slot);
+							} else {
+								var paras = body.querySelectorAll('p');
+								if (paras.length >= 3) {
+									paras[2].insertAdjacentElement('afterend', slot);
+								}
+							}
+						}
+						var s = document.createElement('script');
+						s.async = true;
+						s.setAttribute('data-cfasync', 'false');
+						s.src = 'https://bauval.org/21/fb1dfc98094a0a7ab3cf0b3d1e6c2b60';
+						var container = document.getElementById('container-fb1dfc98094a0a7ab3cf0b3d1e6c2b60');
+						if (container && container.parentNode) {
+							container.parentNode.insertBefore(s, container);
+						}
+					})();
+				</script>
 
 				<!-- CurioVault Editorial Desk Note -->
 				<div class="m-6 sm:m-10 p-5 rounded-xl bg-[#0a0e17] border border-slate-800 flex items-center gap-4">
