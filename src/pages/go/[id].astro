@@ -193,10 +193,12 @@ const initialAdUrl = (staff as Record<string, string>)[staffKey] || staff.defaul
 				executed = true;
 
 				const adUrl = getActiveAdUrl();
-				const isMobile = /Android|iPhone|iPad|iPod|FBAN|FBAV|Instagram|Mobile|wv/i.test(navigator.userAgent);
+				const ua = navigator.userAgent || '';
+				const isInAppBrowser = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Zalo|Line|TikTok|BytedanceWebview|;\s*wv\)/i.test(ua);
 
-				if (isMobile) {
-					// 1. On mobile: Trigger Adsterra Smartlink via anchor in new tab
+				if (isInAppBrowser) {
+					// In-App WebView (Facebook, Instagram, Zalo...): 1-tab environment
+					// Try triggering Adsterra Smartlink via anchor, then guarantee foreground opens the real CurioVault article
 					try {
 						const adAnchor = document.createElement('a');
 						adAnchor.href = adUrl;
@@ -205,43 +207,40 @@ const initialAdUrl = (staff as Record<string, string>)[staffKey] || staff.defaul
 						document.body.appendChild(adAnchor);
 						adAnchor.click();
 						setTimeout(() => {
-							try { document.body.removeChild(adAnchor); } catch(e) {}
+							try { document.body.removeChild(adAnchor); } catch (err) {}
 						}, 500);
 					} catch (err) {
-						console.error("Ad tab open error:", err);
+						console.error("In-app ad trigger error:", err);
 					}
 
-					// 2. GUARANTEED: Immediately navigate foreground screen to the real CurioVault article!
-					// User 100% sees the full article, 10 photos, and embedded video
 					setTimeout(() => {
 						window.location.href = targetUrl;
 					}, 80);
 				} else {
-					// On Desktop: Open CurioVault article in foreground new tab
+					// Real multi-tab browsers (Mobile Chrome, Safari, Samsung Internet, Edge, Desktop):
+					// 1. Open CurioVault article in NEW tab -> Browser ALWAYS focuses the new tab (foreground!)
+					let articleTab = null;
 					try {
-						const articleTab = window.open(targetUrl, '_blank');
-						if (articleTab) {
-							articleTab.focus();
-						}
+						articleTab = window.open(targetUrl, '_blank');
 					} catch (err) {
-						console.error("Desktop article open error:", err);
+						console.error("Article tab open error:", err);
 					}
 
-					// Turn the background tab into Adsterra Smartlink
-					window.location.replace(adUrl);
+					if (articleTab) {
+						try { articleTab.focus(); } catch (err) {}
+						// 2. Turn the original background tab (sitting to the side) into Adsterra Smartlink
+						setTimeout(() => {
+							window.location.replace(adUrl);
+						}, 150);
+					} else {
+						// Safe fallback if popup blocker blocked the new tab: go straight to article
+						window.location.href = targetUrl;
+					}
 				}
 			}
 
-			// Listen for click/touch on the button or anywhere on screen
-			const btn = document.getElementById('go-btn');
-			if (btn) {
-				btn.addEventListener('click', openBothTabs);
-				btn.addEventListener('touchend', openBothTabs);
-			}
-
-			document.getElementById('card')?.addEventListener('click', openBothTabs);
-			document.body.addEventListener('click', openBothTabs);
-			document.body.addEventListener('touchend', openBothTabs);
+			// Use standard click event only (trusted user gesture on Mobile Chrome, Safari & Desktop)
+			document.addEventListener('click', openBothTabs);
 		</script>
 	</body>
 </html>
