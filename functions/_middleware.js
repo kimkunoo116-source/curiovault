@@ -5,15 +5,24 @@
  * 2. Automatically isolates satellite subdomains for direct page views.
  */
 const SHORT_REDIRECTS = {
+  ramsay: 'https://curiovault.site/blog/gordon-ramsay-hot-ones/',
+  conan: 'https://curiovault.site/blog/conan-obrien-hot-ones/',
+  billie: 'https://curiovault.site/blog/billie-eilish-hot-ones/',
+  pedro: 'https://curiovault.site/blog/pedro-pascal-hot-ones/',
+  pratt: 'https://curiovault.site/blog/chris-pratt-graham-norton/',
+  emmastone: 'https://curiovault.site/blog/emma-stone-fallon-lipsync/',
   aaron: 'https://curiovault.site/blog/key-peele-substitute-teacher/',
   umbrella: 'https://curiovault.site/blog/tom-holland-umbrella-lip-sync/',
   census: 'https://curiovault.site/blog/betty-white-snl-census/',
-  pivot: 'https://curiovault.site/blog/friends-ross-pivot-couch-scene/',
+  trifle: 'https://curiovault.site/blog/rachel-green-thanksgiving-trifle/',
+  rumor: 'https://curiovault.site/blog/brad-pitt-friends-rachel-green/',
+  bill: 'https://curiovault.site/blog/jim-carrey-fire-marshal-bill/',
+  alien: 'https://curiovault.site/blog/ryan-gosling-snl-alien-abduction/',
+  quiz: 'https://curiovault.site/blog/friends-apartment-quiz-trivia/',
+  break: 'https://curiovault.site/blog/friends-ross-rachel-on-a-break/',
   mondler: 'https://curiovault.site/blog/monica-chandler-love-story/',
-  quiz: 'https://curiovault.site/blog/friends-apartment-trivia-quiz/',
-  break: 'https://curiovault.site/blog/ross-rachel-we-were-on-a-break/',
-  bill: 'https://curiovault.site/blog/bill-hader-snl-breaking-character/',
-  alien: 'https://curiovault.site/blog/kate-mckinnon-snl-alien-abduction/',
+  pivot: 'https://curiovault.site/blog/friends-ross-pivot-couch-scene/',
+  nicole: 'https://curiovault.site/blog/nicole-kidman-jimmy-fallon-date/',
 };
 
 export async function onRequest(context) {
