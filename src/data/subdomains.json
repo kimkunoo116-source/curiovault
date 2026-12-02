@@ -1,0 +1,27 @@
+{
+  "root_domain": "curiovault.site",
+  "active_subdomains": [
+    "tv.curiovault.site",
+    "story.curiovault.site",
+    "clips.curiovault.site"
+  ],
+  "default_facebook_subdomain": "tv.curiovault.site",
+  "retired_flagged_subdomains": [
+    {
+      "domain": "watch.curiovault.site",
+      "retired_at": "2026-12-02",
+      "reason": "Flagged by Facebook Cybersecurity (An ninh mạng) due to thin /go/ Gateway redirecting to araplhn.org",
+      "do_not_use_on_facebook": true
+    }
+  ],
+  "next_backup_subdomains": [
+    "daily.curiovault.site",
+    "live.curiovault.site",
+    "show.curiovault.site",
+    "moments.curiovault.site",
+    "vault.curiovault.site"
+  ],
+  "cloudflare_domains_url": "https://dash.cloudflare.com/9df9cb8355c999e355d84dafa20e9341/pages/view/curiovault/domains",
+  "edge_middleware": "functions/_middleware.js",
+  "analytics_tag": "GTM-TDQLJL9M"
+}

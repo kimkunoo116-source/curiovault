@@ -59,17 +59,35 @@ Mọi bài viết sau khi soạn thảo xong bắt buộc:
 2. Commit và push trực tiếp lên GitHub repository của website tương ứng.
 3. Kiểm tra phản hồi HTTP 200 OK trên tên miền chính thức của website.
 
-### 6. Quy chuẩn Bắt buộc: Hệ thống Rút gọn 2 Tab & Phân nhánh Link Kiếm tiền (Staff & Owner Monetization Rules)
-BẮT BUỘC ghi nhớ và duy trì vĩnh viễn cấu trúc phân nhánh link kiếm tiền Adsterra trên subdomain `watch.curiovault.site`:
+### 6. Quy chuẩn Bắt buộc: Hệ thống Subdomain Sạch Cách Ly, Tự Động Xoay Vòng & Bảo Vệ `curiovault.site` (Cập nhật 02/12/2026)
+BẮT BUỘC tuân thủ 100% kiến trúc bảo vệ tên miền chính và chống gậy "An ninh mạng" Facebook sau:
 
-1. **Cơ chế 2-Tab Mở Ngầm (Foreground Article & Background Ad):**
-   - Khi độc giả nhấp nút trên Gateway `watch.curiovault.site/go/[id]`:
-     - **Tab hiển thị trước mắt (Focus):** Mở bài viết gốc `https://curiovault.site/blog/[slug]/`.
-     - **Tab mở ngầm bên cạnh:** Chuyển hướng sang Smartlink Adsterra tương ứng.
-   - Toàn bộ giao diện Gateway phải chuẩn 100% tiếng Anh Mỹ (US English) và có thẻ chặn Chrome tự dịch (`class="notranslate" translate="no"`).
+1. **Nguyên tắc Cách ly Tên miền Chính (ZERO Root Domain Spam):**
+   - **CẤM TUYỆT ĐỐI** rải trực tiếp link tên miền gốc `curiovault.site` lên các Fanpage Facebook (giữ sạch `curiovault.site` cho Google SEO, Google AdSense, Google AdX).
+   - **CẤM TUYỆT ĐỐI** sử dụng lại subdomain cũ `watch.curiovault.site/go/...` trên Facebook (đã bị Facebook gắn cờ An ninh mạng ngày 02/12/2026 do trang Gateway trống chuyển hướng sang `araplhn.org`).
+   - **CHỈ dùng các Subdomain Sạch** đang hoạt động trong file cấu hình `src/data/subdomains.json`:
+     - Đang hoạt động / dự phòng sẵn: `tv.curiovault.site`, `story.curiovault.site`, `clips.curiovault.site`.
+     - Dạng link chuẩn đăng Facebook Reels (chỉ dán ở **First Comment**, KHÔNG đăng làm Status):
+       `https://<subdomain-sach>/blog/<slug>/?utm_source=fb&utm_medium=reels&utm_campaign=pXX`
+     - Phân chia nhóm Page: chia đều 19 Fanpage theo 3 subdomain sạch (mỗi nhóm 6–7 Page dùng 1 subdomain riêng) để tránh chết chùm.
 
-2. **Quy tắc Phân định Link Chủ sở hữu vs. Link Nhân viên:**
-   - **Link CHỦ SỞ HỮU (Chính bạn):** Là link sạch, **KHÔNG CÓ ĐUÔI** (ví dụ: `watch.curiovault.site/go/amber`, `/go/anti`, `/go/voynich`, `/go/carrington`, `/go/mariana`, `/go/stones`). Mọi click và doanh thu đổ về Smartlink mặc định của Chủ: `https://araplhn.org/4/fbe646fb89fd2d423a05c2291715f8c1`.
-   - **Link NHÂN VIÊN 1 (NV1):** Phải có hậu tố `-1` hoặc `-nv1` (ví dụ: `watch.curiovault.site/go/amber-1`, `/go/anti-1`...) hoặc tham số `?nv=1`. Mọi click và doanh thu đổ về Smartlink riêng của NV1: `https://auctionr.org/4/877b2aad16719d3752db9b8689bad1a2`.
-   - Danh sách và liên kết các nhân viên mới được quản lý tại file cấu hình: `src/data/staff.json`. Tuyệt đối không được ghi đè hay làm mất cấu hình này.
+2. **Cơ chế Cách ly Tự động tại Cloudflare Edge (`functions/_middleware.js`):**
+   - File `functions/_middleware.js` tự động chạy cho **MỌI subdomain mới** gắn vào Cloudflare Pages mà không cần sửa code:
+     - Hiển thị trực tiếp bài viết thật (1.500 từ + 10 ảnh + video) ngay trên subdomain, **KHÔNG redirect 301/302/JS về `curiovault.site`**.
+     - Tự động đổi toàn bộ `og:url`, `og:image`, `twitter:url`, `twitter:image`, `canonical` sang đúng subdomain đang truy cập → bot Facebook cô lập hoàn toàn, không liên đới `curiovault.site`.
+     - Tự động gắn `X-Robots-Tag: noindex, nofollow` + `<meta name="robots" content="noindex, nofollow">` cho riêng subdomain → Google SEO không bị trùng lặp nội dung với `curiovault.site`.
+
+3. **Quy trình Tự động Xoay vòng Subdomain khi có Lỗi / Bị Facebook Quét:**
+   - Ngay khi người dùng báo 1 subdomain bị lỗi hoặc bị Facebook hạn chế/gắn cờ:
+     1. Chuyển ngay subdomain bị lỗi sang mục `retired_flagged_subdomains` trong `src/data/subdomains.json` và ngừng dùng vĩnh viễn trên Facebook.
+     2. Tự động đổi toàn bộ link trong file hướng dẫn đăng bài/Reels sang subdomain sạch tiếp theo trong `active_subdomains` (`tv.` → `story.` → `clips.`).
+     3. Nếu sắp hết subdomain dự phòng, hướng dẫn người dùng mở `https://dash.cloudflare.com/9df9cb8355c999e355d84dafa20e9341/pages/view/curiovault/domains` → thêm 1 subdomain mới từ danh sách `next_backup_subdomains` (`daily.`, `live.`, `show.`, `moments.`, `vault.`) → `functions/_middleware.js` sẽ tự kích hoạt ngay lập tức.
+
+4. **Quy chuẩn Quảng cáo Sạch & Đo lường (Bắt buộc giữ nguyên):**
+   - **KHÔNG gắn lại** Adsterra Popunder (`abscloud.org`) vì gây gậy An ninh mạng và chặn duyệt AdSense.
+   - **Giữ nguyên bộ sạch đang chạy:**
+     - **Google Tag / Analytics:** `GTM-TDQLJL9M` trong `src/components/BaseHead.astro` (đo chung traffic từ `curiovault.site` và mọi subdomain).
+     - **Monetag Multitag (Clean Feed, không có 18+):** `quge5.com` (`data-zone="318207"`) trong `BaseHead.astro`.
+     - **Adsterra Non-Adult (đã lọc 18+ ở backend):** Banner 320×50 dưới video + Native Banner tự động chèn giữa bài (sau ảnh #2) trong `src/layouts/BlogPost.astro`.
+   - File `src/data/staff.json` vẫn giữ lại trong repo để không mất dữ liệu cũ, nhưng nếu phân theo nhân viên trên Facebook thì dùng tham số `?ref=nv1` / `?utm_campaign=nv1` ngay trên link subdomain sạch (không dùng trang Gateway `/go/`).
 
