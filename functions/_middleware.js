@@ -8,6 +8,7 @@ const SHORT_REDIRECTS = {
   aaron: 'https://curiovault.site/blog/key-peele-substitute-teacher/',
   umbrella: 'https://curiovault.site/blog/tom-holland-umbrella-lip-sync/',
   census: 'https://curiovault.site/blog/betty-white-snl-census/',
+  pivot: 'https://curiovault.site/blog/friends-ross-pivot-couch-scene/',
   mondler: 'https://curiovault.site/blog/monica-chandler-love-story/',
   quiz: 'https://curiovault.site/blog/friends-apartment-trivia-quiz/',
   break: 'https://curiovault.site/blog/ross-rachel-we-were-on-a-break/',
