@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { SITE_TITLE } from '../../consts';
+
+export async function getStaticPaths() {
+	const allPosts = (await getCollection('blog')).sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+	);
+
+	const categories = [
+		{
+			slug: 'friends',
+			label: 'Friends',
+			badge: '🛋️ SITCOM CLASSICS',
+			title: 'Friends Iconic Scenes & Uncut Moments',
+			description:
+				'Relive the funniest Friends episodes, behind-the-scenes stories, trivia battles, and unforgettable Central Perk confessions.',
+			accent: 'amber',
+			match: (cat: string) => cat.toLowerCase() === 'friends',
+		},
+		{
+			slug: 'hot-ones',
+			label: 'Hot Ones',
+			badge: '🌶️ WINGS OF DEATH',
+			title: 'Hot Ones Spicy Wing Battles & Meltdowns',
+			description:
+				'Watch Hollywood icons face Sean Evans and the Scoville gauntlet in the wildest Hot Ones episodes and candid confessions.',
+			accent: 'rose',
+			match: (cat: string) => cat.toLowerCase().includes('hot ones'),
+		},
+		{
+			slug: 'comedy-snl',
+			label: 'Comedy & SNL',
+			badge: '🎭 SKETCH COMEDY',
+			title: 'SNL & Viral Comedy Classics',
+			description:
+				'Explore legendary Saturday Night Live sketches, Key & Peele classics, and unscripted comedy moments that broke the internet.',
+			accent: 'purple',
+			match: (cat: string) =>
+				['saturday night live', 'comedy central', 'in living color'].includes(
+					cat.toLowerCase(),
+				),
+		},
+		{
+			slug: 'talk-shows',
+			label: 'Talk Shows',
+			badge: '🎙️ LATE NIGHT & BATTLES',
+			title: 'Late Night Talk Shows & Lip Sync Battles',
+			description:
+				'Catch unforgettable interviews from The Graham Norton Show, The Tonight Show, and iconic Lip Sync Battle performances.',
+			accent: 'sky',
+			match: (cat: string) =>
+				['the graham norton show', 'the tonight show', 'lip sync battle'].includes(
+					cat.toLowerCase(),
+				),
+		},
+	];
+
+	return categories.map((cat) => ({
+		params: { slug: cat.slug },
+		props: {
+			category: cat,
+			posts: allPosts.filter((p) => cat.match(p.data.category || '')),
+			allCategories: categories.map(({ slug, label }) => ({ slug, label })),
+		},
+	}));
+}
+
+const { category, posts, allCategories } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`${category.title} - ${SITE_TITLE}`}
+			description={category.description}
+		/>
+	</head>
+	<body class="bg-[#070a12] min-h-screen flex flex-col text-slate-200">
+		<Header />
+
+		<main class="grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
+			<!-- Page Header -->
+			<div class="border-b border-slate-800 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+				<div>
+					<span class="text-[11px] font-black uppercase tracking-wider text-rose-400 bg-rose-950/60 border border-rose-800/50 px-3 py-1 rounded-full inline-block mb-2">
+						{category.badge}
+					</span>
+					<h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+						{category.title}
+					</h1>
+					<p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl">
+						{category.description} ({posts.length} featured {posts.length === 1 ? 'story' : 'stories'}).
+					</p>
+				</div>
+
+				<!-- Category Switcher -->
+				<div class="flex flex-wrap items-center gap-2 text-xs">
+					<a
+						href="/blog/"
+						class="px-3.5 py-1.5 rounded-full font-bold bg-[#0d121f] border border-slate-800 text-slate-300 hover:border-rose-500 hover:text-rose-400 transition"
+					>
+						All Stories
+					</a>
+					{allCategories.map((item) => (
+						<a
+							href={`/category/${item.slug}/`}
+							class={`px-3.5 py-1.5 rounded-full font-bold transition ${
+								item.slug === category.slug
+									? 'bg-rose-600 text-white shadow-md shadow-rose-600/30'
+									: 'bg-[#0d121f] border border-slate-800 text-slate-300 hover:border-amber-500 hover:text-amber-400'
+							}`}
+						>
+							{item.label}
+						</a>
+					))}
+				</div>
+			</div>
+
+			<!-- Posts Grid -->
+			<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				{posts.map((post) => (
+					<article class="group bg-[#0d121f] rounded-2xl border border-slate-800 overflow-hidden shadow-xl hover:border-rose-500/50 transition duration-300 flex flex-col">
+						<a href={`/blog/${post.id}/`} class="block aspect-16/10 overflow-hidden bg-black relative">
+							{post.data.heroImage && (
+								<img
+									src={post.data.heroImage}
+									alt={post.data.title}
+									class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100"
+								/>
+							)}
+							<span class="absolute top-3 left-3 px-2 py-0.5 bg-black/80 backdrop-blur-xs text-amber-400 text-[10px] font-bold rounded-sm border border-slate-700">
+								⏱️ {post.data.videoDuration || 'VIDEO'}
+							</span>
+						</a>
+
+						<div class="p-6 flex flex-col justify-between grow">
+							<div>
+								<div class="text-[11px] text-slate-400 mb-2 flex items-center gap-2">
+									<span class="text-rose-400 uppercase font-black">{post.data.category}</span>
+									<span>&bull;</span>
+									<FormattedDate date={post.data.pubDate} />
+								</div>
+								<h2 class="text-lg font-bold text-white group-hover:text-amber-400 transition leading-snug mb-2 line-clamp-2">
+									<a href={`/blog/${post.id}/`}>
+										{post.data.title}
+									</a>
+								</h2>
+								<p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">
+									{post.data.description}
+								</p>
+							</div>
+
+							<div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+								<a href={`/blog/${post.id}/`} class="font-extrabold text-amber-400 group-hover:text-rose-400 group-hover:underline inline-flex items-center gap-1">
+									Watch Uncut &rarr;
+								</a>
+								<span class="text-slate-400 text-[11px] font-mono">CurioVault</span>
+							</div>
+						</div>
+					</article>
+				))}
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>

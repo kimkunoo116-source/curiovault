@@ -69,7 +69,7 @@ const currentPath = Astro.url.pathname;
 					Home
 				</a>
 				<a
-					href="/blog"
+					href="/blog/"
 					class={`px-3 py-2 rounded-lg text-xs uppercase font-extrabold tracking-wider transition ${
 						currentPath.startsWith('/blog')
 							? 'text-amber-400 bg-amber-950/40 border border-amber-800/40'
@@ -79,22 +79,44 @@ const currentPath = Astro.url.pathname;
 					All Stories
 				</a>
 				<a
-					href="/#hot-ones"
-					class="px-3 py-2 rounded-lg text-xs uppercase font-extrabold tracking-wider text-rose-400 hover:text-rose-300 hover:bg-rose-950/30 transition flex items-center gap-1"
+					href="/category/friends/"
+					class={`px-3 py-2 rounded-lg text-xs uppercase font-extrabold tracking-wider transition flex items-center gap-1 ${
+						currentPath.startsWith('/category/friends')
+							? 'text-amber-300 bg-amber-950/50 border border-amber-500/40'
+							: 'text-amber-400 hover:text-amber-300 hover:bg-amber-950/30'
+					}`}
+				>
+					<span>🛋️</span> Friends
+				</a>
+				<a
+					href="/category/hot-ones/"
+					class={`px-3 py-2 rounded-lg text-xs uppercase font-extrabold tracking-wider transition flex items-center gap-1 ${
+						currentPath.startsWith('/category/hot-ones')
+							? 'text-rose-300 bg-rose-950/50 border border-rose-500/40'
+							: 'text-rose-400 hover:text-rose-300 hover:bg-rose-950/30'
+					}`}
 				>
 					<span>🌶️</span> Hot Ones
 				</a>
 				<a
-					href="/#graham-norton"
-					class="px-3 py-2 rounded-lg text-xs uppercase font-extrabold tracking-wider text-amber-400 hover:text-amber-300 hover:bg-amber-950/30 transition flex items-center gap-1"
+					href="/category/comedy-snl/"
+					class={`px-3 py-2 rounded-lg text-xs uppercase font-extrabold tracking-wider transition flex items-center gap-1 ${
+						currentPath.startsWith('/category/comedy-snl')
+							? 'text-purple-300 bg-purple-950/50 border border-purple-500/40'
+							: 'text-purple-400 hover:text-purple-300 hover:bg-purple-950/30'
+					}`}
 				>
-					<span>🛋️</span> Graham Norton
+					<span>🎭</span> Comedy &amp; SNL
 				</a>
 				<a
-					href="/#tonight-show"
-					class="px-3 py-2 rounded-lg text-xs uppercase font-extrabold tracking-wider text-purple-400 hover:text-purple-300 hover:bg-purple-950/30 transition flex items-center gap-1"
+					href="/category/talk-shows/"
+					class={`px-3 py-2 rounded-lg text-xs uppercase font-extrabold tracking-wider transition flex items-center gap-1 ${
+						currentPath.startsWith('/category/talk-shows')
+							? 'text-sky-300 bg-sky-950/50 border border-sky-500/40'
+							: 'text-sky-400 hover:text-sky-300 hover:bg-sky-950/30'
+					}`}
 				>
-					<span>🎙️</span> Tonight Show
+					<span>🎙️</span> Talk Shows
 				</a>
 			</nav>
 
@@ -106,5 +128,15 @@ const currentPath = Astro.url.pathname;
 				</span>
 			</div>
 		</div>
+
+		<!-- Mobile Navigation Links -->
+		<nav class="flex md:hidden items-center gap-1.5 overflow-x-auto pb-2.5 text-[11px] font-extrabold uppercase tracking-wider">
+			<a href="/" class={`px-2.5 py-1 rounded-md shrink-0 ${currentPath === '/' ? 'bg-rose-600 text-white' : 'bg-[#0d121f] text-slate-300 border border-slate-800'}`}>Home</a>
+			<a href="/blog/" class={`px-2.5 py-1 rounded-md shrink-0 ${currentPath.startsWith('/blog') ? 'bg-rose-600 text-white' : 'bg-[#0d121f] text-slate-300 border border-slate-800'}`}>All Stories</a>
+			<a href="/category/friends/" class={`px-2.5 py-1 rounded-md shrink-0 ${currentPath.startsWith('/category/friends') ? 'bg-amber-600 text-white' : 'bg-[#0d121f] text-amber-400 border border-slate-800'}`}>🛋️ Friends</a>
+			<a href="/category/hot-ones/" class={`px-2.5 py-1 rounded-md shrink-0 ${currentPath.startsWith('/category/hot-ones') ? 'bg-rose-600 text-white' : 'bg-[#0d121f] text-rose-400 border border-slate-800'}`}>🌶️ Hot Ones</a>
+			<a href="/category/comedy-snl/" class={`px-2.5 py-1 rounded-md shrink-0 ${currentPath.startsWith('/category/comedy-snl') ? 'bg-purple-600 text-white' : 'bg-[#0d121f] text-purple-400 border border-slate-800'}`}>🎭 SNL</a>
+			<a href="/category/talk-shows/" class={`px-2.5 py-1 rounded-md shrink-0 ${currentPath.startsWith('/category/talk-shows') ? 'bg-sky-600 text-white' : 'bg-[#0d121f] text-sky-400 border border-slate-800'}`}>🎙️ Talk Shows</a>
+		</nav>
 	</div>
 </header>
