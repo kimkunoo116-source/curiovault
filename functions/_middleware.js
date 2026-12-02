@@ -1,14 +1,34 @@
 /**
  * Cloudflare Pages Edge Middleware
- * Automatically isolates any satellite subdomain (tv., story., clips.curiovault.site)
- * from curiovault.site:
- * - Rewrites OG/Twitter/Canonical metadata URLs to match the active hostname.
- * - Injects X-Robots-Tag + meta robots noindex/nofollow so Google SEO stays on curiovault.site.
+ * 1. Instant 301 Short-Link Redirects (/r/<slug>) from clean subdomains (tv., story., clips.)
+ *    directly to root domain https://curiovault.site/blog/... (zero interstitial/bridge page).
+ * 2. Automatically isolates satellite subdomains for direct page views.
  */
+const SHORT_REDIRECTS = {
+  aaron: 'https://curiovault.site/blog/key-peele-substitute-teacher/',
+  umbrella: 'https://curiovault.site/blog/tom-holland-umbrella-lip-sync/',
+  census: 'https://curiovault.site/blog/betty-white-snl-census/',
+  mondler: 'https://curiovault.site/blog/monica-chandler-love-story/',
+  quiz: 'https://curiovault.site/blog/friends-apartment-trivia-quiz/',
+  break: 'https://curiovault.site/blog/ross-rachel-we-were-on-a-break/',
+  bill: 'https://curiovault.site/blog/bill-hader-snl-breaking-character/',
+  alien: 'https://curiovault.site/blog/kate-mckinnon-snl-alien-abduction/',
+};
+
 export async function onRequest(context) {
-  const response = await context.next();
   const url = new URL(context.request.url);
   const host = url.hostname.toLowerCase();
+
+  // Instant 301 short-link redirect: https://<subdomain>/r/<slug> -> https://curiovault.site/blog/...
+  const mShort = url.pathname.match(/^\/r\/([a-z0-9_-]+)\/?$/i);
+  if (mShort) {
+    const dest = SHORT_REDIRECTS[mShort[1].toLowerCase()];
+    if (dest) {
+      return Response.redirect(dest, 301);
+    }
+  }
+
+  const response = await context.next();
 
   // Keep primary root domain untouched
   if (
