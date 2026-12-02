@@ -1,12 +1,20 @@
 /**
  * Cloudflare Pages Edge Middleware
- * Automatically isolates any satellite subdomain (e.g. tv.curiovault.site, story.curiovault.site)
- * or mirror domain from the primary root domain (curiovault.site):
- * 1. Rewrites OpenGraph/Twitter/Canonical metadata URLs to match the active hostname so Facebook
- *    treats the subdomain independently without attributing links back to curiovault.site.
- * 2. Adds X-Robots-Tag + meta robots noindex/nofollow on non-primary hosts so Google SEO stays
- *    100% consolidated on curiovault.site with zero duplicate content penalty.
+ * 1. Automatically isolates any satellite subdomain (tv., story., clips.curiovault.site)
+ *    from curiovault.site (rewrites OG/Twitter/Canonical + injects X-Robots-Tag: noindex).
+ * 2. Serves hostname-specific approved clean Non-Adult Adsterra units server-side
+ *    (zero document.write issues, zero cross-domain ad rejections).
  */
+
+const SUBDOMAIN_ADSTERRA_CONFIG = {
+  'tv.curiovault.site': {
+    scriptHost: 'bancadeltempoidea.org',
+    banner320x50Key: '6710a1d9e02fbe04d22ccd6fde69ea6e',
+    nativeKey: '48270fe7a2b18dfc6bf1b3bac9d9e99a',
+    banner300x250Key: 'ae0ef1bb8145b0892b1427e62463b2c5',
+  },
+};
+
 export async function onRequest(context) {
   const response = await context.next();
   const url = new URL(context.request.url);
@@ -40,7 +48,7 @@ export async function onRequest(context) {
     return value.replace(/^https?:\/\/(www\.)?curiovault\.site/i, origin);
   };
 
-  const rewriter = new HTMLRewriter()
+  let rewriter = new HTMLRewriter()
     .on(
       'meta[property="og:url"], meta[property="og:image"], meta[name="twitter:url"], meta[name="twitter:image"]',
       {
@@ -67,6 +75,52 @@ export async function onRequest(context) {
         });
       },
     });
+
+  // Apply hostname-specific clean Adsterra ad codes if configured for this subdomain
+  const adCfg = SUBDOMAIN_ADSTERRA_CONFIG[host];
+  if (adCfg) {
+    let figureCount = 0;
+
+    if (adCfg.banner320x50Key) {
+      const html320 =
+        `<script>atOptions={'key':'${adCfg.banner320x50Key}','format':'iframe','height':50,'width':320,'params':{}};</script>` +
+        `<script data-cfasync="false" src="https://${adCfg.scriptHost}/22/${adCfg.banner320x50Key}"></script>`;
+
+      rewriter = rewriter.on('#ad-slot-top-320x50', {
+        element(el) {
+          el.setInnerContent(html320, { html: true });
+        },
+      });
+    }
+
+    if (adCfg.nativeKey) {
+      rewriter = rewriter.on('#adsterra-native-mid', {
+        element(el) {
+          el.setAttribute('data-ad-host', adCfg.scriptHost);
+          el.setAttribute('data-ad-key', adCfg.nativeKey);
+        },
+      });
+    }
+
+    if (adCfg.banner300x250Key) {
+      const html300 =
+        `<div class="my-8 py-4 px-3 bg-[#0a0e17] border border-slate-800/80 rounded-xl flex flex-col items-center justify-center text-center">` +
+        `<div class="text-[9px] uppercase tracking-wider text-slate-500 mb-2 font-semibold">Advertisement</div>` +
+        `<div class="flex items-center justify-center min-h-[250px] w-full max-w-[300px] overflow-hidden">` +
+        `<script>atOptions={'key':'${adCfg.banner300x250Key}','format':'iframe','height':250,'width':300,'params':{}};</script>` +
+        `<script data-cfasync="false" src="https://${adCfg.scriptHost}/22/${adCfg.banner300x250Key}"></script>` +
+        `</div></div>`;
+
+      rewriter = rewriter.on('.prose-story figure', {
+        element(el) {
+          figureCount += 1;
+          if (figureCount === 5) {
+            el.after(html300, { html: true });
+          }
+        },
+      });
+    }
+  }
 
   return rewriter.transform(
     new Response(response.body, {
