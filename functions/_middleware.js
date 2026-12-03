@@ -23,6 +23,7 @@ const SHORT_REDIRECTS = {
   mondler: 'https://curiovault.site/blog/monica-chandler-love-story/',
   pivot: 'https://curiovault.site/blog/friends-ross-pivot-couch-scene/',
   nicole: 'https://curiovault.site/blog/nicole-kidman-jimmy-fallon-date/',
+  shaq: 'https://curiovault.site/blog/shaquille-oneal-hot-ones/',
 };
 
 export async function onRequest(context) {
