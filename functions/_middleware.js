@@ -25,6 +25,7 @@ const SHORT_REDIRECTS = {
   nicole: 'https://curiovault.site/blog/nicole-kidman-jimmy-fallon-date/',
   shaq: 'https://curiovault.site/blog/shaquille-oneal-hot-ones/',
   cowbell: 'https://curiovault.site/blog/will-ferrell-more-cowbell-snl/',
+  kevinhart: 'https://curiovault.site/blog/kevin-hart-hot-ones/',
 };
 
 export async function onRequest(context) {
